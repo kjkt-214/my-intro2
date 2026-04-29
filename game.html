@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自己紹介＆共通点発見ルーレット</title>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+  <!-- canvas-confetti ライブラリ -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- パーティクル背景 -->
+  <div id="particles-js"></div>
+
+  <main class="app-container">
+    
+    <!-- 1. スタート画面：プレイヤー入力 -->
+    <section id="screen-start" class="screen active">
+      <div class="glass-panel">
+        <h1 class="game-title">🗣️ トーク＆共通点<br><span class="highlight">発見ルーレット</span></h1>
+        <p class="description">5人程度で遊べるトークゲームです！<br>みんなの名前を入力してスタートしてね✨</p>
+        
+        <div class="player-inputs" id="player-inputs">
+          <div class="input-group">
+            <input type="text" class="player-name" placeholder="プレイヤー 1" value="プレイヤー1">
+          </div>
+          <div class="input-group">
+            <input type="text" class="player-name" placeholder="プレイヤー 2" value="プレイヤー2">
+          </div>
+          <div class="input-group">
+            <input type="text" class="player-name" placeholder="プレイヤー 3" value="プレイヤー3">
+          </div>
+          <div class="input-group">
+            <input type="text" class="player-name" placeholder="プレイヤー 4" value="">
+          </div>
+          <div class="input-group">
+            <input type="text" class="player-name" placeholder="プレイヤー 5" value="">
+          </div>
+        </div>
+        
+        <button id="btn-start" class="btn primary-btn pulse-anim">ゲームスタート！ 🚀</button>
+      </div>
+    </section>
+
+    <!-- 2. ルーレット＆ゲーム画面 -->
+    <section id="screen-game" class="screen hidden">
+      <div class="glass-panel game-panel">
+        
+        <div class="turn-indicator">ターン <span id="turn-count">1</span> / <span id="max-turns">10</span></div>
+
+        <!-- ルーレット演出エリア -->
+        <div id="roulette-area" class="roulette-area">
+          <div class="drum-container">
+            <h2 id="roulette-player" class="roulette-text">誰の番かな？</h2>
+          </div>
+        </div>
+
+        <!-- お題表示エリア -->
+        <div id="question-area" class="question-area hidden">
+          <div class="badge" id="question-badge">🎯 今回のお題</div>
+          <h2 class="target-player" id="target-player-name">プレイヤー名</h2>
+          <h3 class="question-text" id="question-text">ここに質問が表示されます</h3>
+          <p class="hint-text" id="hint-text">みんなも「自分も！」などリアクションしよう！</p>
+          
+          <!-- クイズ・共通点用アクションエリア -->
+          <div id="action-area" class="action-area hidden">
+            <button id="btn-reveal" class="btn warning-btn">正解を発表！</button>
+          </div>
+
+          <!-- Link!（私も！）ボタン -->
+          <div class="link-btn-container">
+            <button id="btn-link" class="btn link-btn pulse-anim">✨ 私も！ (Link!) ✨</button>
+          </div>
+
+          <button id="btn-next" class="btn secondary-btn" style="margin-top: 15px;">次の人へ ⏭️</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen hidden">
+      <div class="glass-panel">
+        <h1 class="game-title">🎉 お疲れ様でした！</h1>
+        <p class="description">たくさんの共通点は見つかりましたか？<br>見つけた共通点をきっかけに、<br>さらに会話を楽しんでくださいね！</p>
+        
+        <div class="result-illustration">
+          🤝✨
+        </div>
+
+        <button id="btn-restart" class="btn primary-btn">もう一度遊ぶ 🔄</button>
+        <a href="index.html" class="btn secondary-btn" style="display: block; margin-top: 15px; text-decoration: none;">プロフィールに戻る 🏠</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
